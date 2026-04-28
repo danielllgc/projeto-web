@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Login</h2>
+
+    <p id="erro" style="color:red;"></p>
+
+    <form action="/login" method="post">
+
+        <label>Usuário:</label><br>
+        <input type="text" name="usuario"><br><br>
+
+        <label>Senha:</label><br>
+        <input type="password" name="senha"><br><br>
+
+        <button type="submit">Entrar</button>
+
+    </form>
+
+</div>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('erro')) {
+        document.getElementById("erro").innerText = "Usuário ou senha inválidos";
+    }
+</script>
+
+</body>
+</html>
